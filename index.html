@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects Portfolio — Kaushal Some</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cream: '#faf5ec',
+            sand: '#f2e9db',
+            ivory: '#fffcf7',
+            espresso: '#0e0b09',
+            ember: '#ea580c',
+          },
+          animation: {
+            'pulse-glow': 'pulseGlow 5s ease-in-out infinite',
+          },
+          keyframes: {
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.35', transform: 'scale(1)' },
+              '50%': { opacity: '0.62', transform: 'scale(1.06)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #faf5ec;
+      --surface: #fffcf7;
+      --surface-muted: #f2e9db;
+      --border-soft: rgba(120, 53, 15, 0.13);
+      --spotlight: rgba(234, 88, 12, 0.11);
+      --code-bg: #1e1814;
+      --code-bar: #28201b;
+    }
+
+    html.dark {
+      --bg-base: #0e0b09;
+      --surface: #171310;
+      --surface-muted: #201a16;
+      --border-soft: rgba(251, 146, 60, 0.16);
+      --spotlight: rgba(249, 115, 22, 0.14);
+      --code-bg: #120e0c;
+      --code-bar: #1a1411;
+    }
+
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      transition: background-color 0.45s ease, color 0.35s ease;
+    }
+
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(217, 119, 6, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(217, 119, 6, 0.065) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
+    }
+
+    .code-window {
+      background: var(--code-bg);
+      border: 1px solid rgba(251, 146, 60, 0.18);
+      box-shadow: 0 24px 60px -24px rgba(120, 53, 15, 0.24);
+    }
+
+    html.dark .code-window {
+      box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.72);
+    }
+
+    .code-window-bar {
+      background: var(--code-bar);
+      border-bottom: 1px solid rgba(251, 146, 60, 0.12);
+    }
+
+    .warm-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .warm-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      background: radial-gradient(
+        400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--spotlight),
+        transparent 62%
+      );
+    }
+
+    .warm-card:hover::before { opacity: 1; }
+    .warm-card:hover {
+      border-color: rgba(234, 88, 12, 0.38);
+      transform: translateY(-2px);
+    }
+
+    .syn-attr { color: #fcd34d; }
+    .syn-str { color: #a7f3d0; }
+    .syn-num { color: #fca5a5; }
+
+    :focus-visible {
+      outline: 2px solid #ea580c;
+      outline-offset: 2px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .animate-pulse-glow { animation: none; }
+    }
+  </style>
+</head>
+<body id="top" class="text-stone-900 dark:text-stone-100 font-sans antialiased selection:bg-orange-500/25 selection:text-orange-900 dark:selection:text-orange-200 min-h-screen flex flex-col">
+
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-orange-600 focus:text-white focus:font-mono focus:text-xs">Skip to content</a>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-orange-600 via-orange-400 to-amber-400 z-50 transition-all duration-150" style="width: 0%;"></div>
+
+  <!-- Ambient Network Nodes Canvas -->
+  <canvas id="network-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-45 dark:opacity-40"></canvas>
+
+  <!-- Subtle Grid Backdrop -->
+  <div class="fixed inset-0 bg-grid pointer-events-none z-0"></div>
+
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-40 transition-all duration-300" id="navbar">
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-600 to-amber-400 p-[1.5px] shadow-sm shadow-orange-500/25">
+          <div class="w-full h-full rounded-[6.5px] bg-cream dark:bg-espresso flex items-center justify-center">
+            <span class="font-mono text-xs font-semibold text-orange-700 dark:text-orange-300">&gt;_</span>
+          </div>
+        </div>
+        <span class="font-mono text-sm font-semibold tracking-tight text-stone-900 dark:text-stone-100 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
+          kaushal.some()
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary navigation" class="hidden md:flex md:absolute md:left-1/2 md:-translate-x-1/2 items-center gap-1 rounded-full px-2 py-1.5 border border-orange-900/10 dark:border-orange-400/15 bg-ivory/80 dark:bg-espresso/80 backdrop-blur-md">
+        <a href="#portfolio" class="px-3 py-1.5 rounded-full font-mono text-xs text-stone-600 dark:text-stone-300 hover:text-orange-600 dark:hover:text-orange-400 transition-colors">projects.json</a>
+        <a href="https://kaushalsome7.github.io/Personal-About-Page/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full font-mono text-xs text-stone-600 dark:text-stone-300 hover:text-orange-600 dark:hover:text-orange-400 transition-colors">about.py ↗</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="https://github.com/kaushalsome7" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" class="hidden sm:flex w-10 h-10 rounded-full border border-orange-900/15 dark:border-orange-400/20 bg-ivory/80 dark:bg-espresso/80 backdrop-blur-md items-center justify-center text-stone-700 dark:text-orange-200 hover:border-orange-500 hover:text-orange-600 transition-all">
+          <i data-lucide="github" class="w-4 h-4"></i>
+        </a>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle cream light or obsidian dark mode" class="w-10 h-10 rounded-full border border-orange-900/15 dark:border-orange-400/20 bg-ivory/80 dark:bg-espresso/80 backdrop-blur-md flex items-center justify-center text-stone-700 dark:text-orange-200 hover:border-orange-500 hover:text-orange-600 transition-all">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden w-10 h-10 rounded-full border border-orange-900/15 dark:border-orange-400/20 bg-ivory/80 dark:bg-espresso/80 backdrop-blur-md flex items-center justify-center text-stone-700 dark:text-stone-200">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden mx-4 mt-2 rounded-2xl border border-orange-900/15 dark:border-orange-400/20 bg-ivory/95 dark:bg-espresso/95 backdrop-blur-xl p-4 shadow-xl font-mono text-xs">
+      <div class="flex flex-col gap-1">
+        <a href="#portfolio" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-sand dark:hover:bg-stone-800/60">projects.json</a>
+        <a href="https://kaushalsome7.github.io/Personal-About-Page/" target="_blank" rel="noopener noreferrer" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-sand dark:hover:bg-stone-800/60">about.py ↗</a>
+        <a href="https://github.com/kaushalsome7" target="_blank" rel="noopener noreferrer" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-sand dark:hover:bg-stone-800/60">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="relative z-10 flex-1">
+
+    <!-- HERO -->
+    <section class="relative pt-24 pb-10 sm:pt-28 sm:pb-12">
+      <div class="absolute top-12 left-[10%] w-64 h-64 sm:w-80 sm:h-80 bg-orange-400/20 dark:bg-orange-600/18 rounded-full blur-[110px] animate-pulse-glow pointer-events-none"></div>
+      <div class="absolute top-20 right-[10%] w-56 h-56 sm:w-72 sm:h-72 bg-amber-300/25 dark:bg-amber-500/14 rounded-full blur-[100px] animate-pulse-glow pointer-events-none" style="animation-delay: 2s;"></div>
+
+      <div class="max-w-4xl mx-auto px-4 sm:px-8 text-center space-y-5">
+        <div class="reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-orange-900/15 dark:border-orange-400/20 bg-ivory/80 dark:bg-stone-900/60 backdrop-blur-md">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
+          </span>
+          <span class="font-mono text-[11px] sm:text-xs text-stone-700 dark:text-stone-300">Kaushal Some · Selected Builds</span>
+        </div>
+
+        <h1 class="reveal text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-stone-900 dark:text-white">
+          Projects <span class="bg-gradient-to-r from-orange-600 via-amber-500 to-orange-400 bg-clip-text text-transparent">Portfolio</span>
+        </h1>
+
+        <p class="reveal text-sm sm:text-base lg:text-lg text-stone-600 dark:text-stone-300 font-light max-w-4xl mx-auto leading-relaxed">
+          Full-stack applications and privacy-first client-side web tools built<br class="sm:hidden" />
+          <span class="whitespace-nowrap">by <a href="https://kaushalsome7.github.io/Personal-About-Page/" target="_blank" rel="noopener noreferrer" class="font-medium text-orange-600 dark:text-orange-400 underline underline-offset-4 hover:opacity-85">Kaushal Some</a>.</span>
+        </p>
+
+        <!-- Compact Stats Strip -->
+        <div class="reveal grid grid-cols-3 gap-3 pt-2 max-w-lg mx-auto">
+          <div class="warm-card rounded-2xl p-3.5 text-center">
+            <p class="font-mono text-xl sm:text-2xl font-bold text-orange-600 dark:text-orange-400">3</p>
+            <p class="font-mono text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400">Projects</p>
+          </div>
+          <div class="warm-card rounded-2xl p-3.5 text-center">
+            <p class="font-mono text-xl sm:text-2xl font-bold text-amber-600 dark:text-amber-400">2</p>
+            <p class="font-mono text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400">Live Demos</p>
+          </div>
+          <div class="warm-card rounded-2xl p-3.5 text-center">
+            <p class="font-mono text-xl sm:text-2xl font-bold text-stone-900 dark:text-white">Multi</p>
+            <p class="font-mono text-[10px] uppercase tracking-wider text-stone-500 dark:text-stone-400">Tech Stack</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION -->
+    <section id="portfolio" class="pb-20 sm:pb-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8 space-y-6">
+
+        <!-- Compact JSON Index -->
+        <div class="reveal code-window rounded-2xl overflow-hidden">
+          <div class="code-window-bar px-4 py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+              <span class="ml-2 font-mono text-xs text-stone-300">projects.json</span>
+            </div>
+            <span class="font-mono text-[10px] text-orange-300">year: 2026</span>
+          </div>
+          <pre class="p-4 sm:p-5 font-mono text-[11px] sm:text-xs leading-6 overflow-x-auto text-stone-200"><code>[
+  { <span class="syn-attr">"name"</span>: <span class="syn-str">"Hotel Management &amp; Billing System"</span>, <span class="syn-attr">"year"</span>: <span class="syn-num">2026</span>, <span class="syn-attr">"type"</span>: <span class="syn-str">"Full-Stack"</span> },
+  { <span class="syn-attr">"name"</span>: <span class="syn-str">"Variable File Compressor"</span>,          <span class="syn-attr">"year"</span>: <span class="syn-num">2026</span>, <span class="syn-attr">"type"</span>: <span class="syn-str">"Client-Side Tool"</span> },
+  { <span class="syn-attr">"name"</span>: <span class="syn-str">"File Format Converter"</span>,             <span class="syn-attr">"year"</span>: <span class="syn-num">2026</span>, <span class="syn-attr">"type"</span>: <span class="syn-str">"Client-Side Tool"</span> }
+]</code></pre>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="reveal warm-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2 font-mono text-xs" role="group" aria-label="Filter projects by category">
+            <button type="button" data-filter="all" class="filter-btn px-3.5 py-2 rounded-xl border border-orange-600 bg-orange-600 text-white transition-all">All (3)</button>
+            <button type="button" data-filter="fullstack" class="filter-btn px-3.5 py-2 rounded-xl border border-orange-900/15 dark:border-orange-400/20 bg-sand/60 dark:bg-stone-900/60 text-stone-700 dark:text-stone-300 hover:border-orange-500 transition-all">Full-Stack</button>
+            <button type="button" data-filter="tool" class="filter-btn px-3.5 py-2 rounded-xl border border-orange-900/15 dark:border-orange-400/20 bg-sand/60 dark:bg-stone-900/60 text-stone-700 dark:text-stone-300 hover:border-orange-500 transition-all">Client-Side Tools</button>
+          </div>
+
+          <div class="relative w-full sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="project-search" type="search" placeholder="Search name or stack..." aria-label="Search projects" class="w-full pl-9 pr-3 py-2 rounded-xl border border-orange-900/15 dark:border-orange-400/20 bg-sand/55 dark:bg-stone-900 font-mono text-xs text-stone-900 dark:text-white placeholder:text-stone-400" />
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Empty search message -->
+        <div id="no-results" class="hidden text-center py-12 font-mono text-xs text-stone-500 dark:text-stone-400">
+          $ no projects matched your filter. Try clearing the search.
+        </div>
+
+        <!-- Back to About / GitHub CTA -->
+        <div class="reveal warm-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-orange-500/25">
+          <div class="space-y-1">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-orange-600 dark:text-orange-400">More Info</span>
+            <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-white">Want to know more about me?</h2>
+            <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300">
+              Check out my Personal About Page for education, OS &amp; networking lab, and full toolkit.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <a href="https://kaushalsome7.github.io/Personal-About-Page/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-mono text-xs sm:text-sm font-medium shadow-md shadow-orange-600/20 transition-all">
+              <span>About Page ↗</span>
+            </a>
+            <a href="https://github.com/kaushalsome7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-orange-900/15 dark:border-orange-400/25 bg-sand/60 dark:bg-stone-900 text-stone-800 dark:text-stone-200 font-mono text-xs sm:text-sm hover:border-orange-500 transition-all">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-orange-900/10 dark:border-orange-400/15 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 flex items-center justify-center text-center text-xs text-stone-600 dark:text-stone-400 font-mono">
+      <p>© <span id="year"></span> Kaushal Some · Siliguri, Paschim Banga</p>
+    </div>
+  </footer>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    try {
+      const saved = localStorage.getItem('ks_theme_v3');
+      if (saved === 'dark') htmlEl.classList.add('dark');
+      else if (saved === 'light') htmlEl.classList.remove('dark');
+    } catch (_) {}
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      try {
+        localStorage.setItem('ks_theme_v3', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      } catch (_) {}
+    });
+
+    // Mobile menu
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Scroll progress bar & navbar surface
+    const progressBar = document.getElementById('scroll-progress');
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = `${h > 0 ? Math.min(100, (y / h) * 100) : 0}%`;
+      if (y > 24) {
+        navbar.classList.add('bg-cream/85', 'dark:bg-espresso/85', 'backdrop-blur-md', 'border-b', 'border-orange-900/10', 'dark:border-orange-400/15');
+      } else {
+        navbar.classList.remove('bg-cream/85', 'dark:bg-espresso/85', 'backdrop-blur-md', 'border-b', 'border-orange-900/10', 'dark:border-orange-400/15');
+      }
+    }, { passive: true });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Spotlight hover
+    document.addEventListener('mousemove', (e) => {
+      document.querySelectorAll('.warm-card').forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Projects dataset (all created in 2026)
+    const PROJECTS = [
+      {
+        title: 'Hotel Management & Billing System',
+        year: 2026,
+        category: 'fullstack',
+        badge: 'Full-Stack · Team Project',
+        icon: 'building-2',
+        description: 'End-to-end hospitality and automated billing platform covering room reservations, guest check-in/check-out workflows, UI dashboards, SQL/MySQL database connections, and MVC routing.',
+        highlights: ['UI Design & Frontend', 'Automated Billing & Invoicing', 'MySQL & Eloquent ORM', 'MVC Routing'],
+        stack: ['PHP', 'Laravel', 'MySQL', 'Blade UI'],
+        liveUrl: null,
+        repoUrl: 'https://github.com/kaushalsome7',
+      },
+      {
+        title: 'Variable File Compressor',
+        year: 2026,
+        category: 'tool',
+        badge: 'Client-Side Web Tool',
+        icon: 'minimize-2',
+        description: 'Privacy-first browser compressor for PDF, DOCX, PNG, JPG/JPEG, and WebP with a live 10%–90% slider, before/after image comparison, PNG quantization, and batch ZIP downloads.',
+        highlights: ['100% Local Processing', '10%–90% Variable Slider', 'DOCX Media + DEFLATE', 'Batch ZIP Download'],
+        stack: ['HTML5', 'Tailwind CSS', 'Vanilla JS', 'pdf.js', 'jsPDF', 'JSZip'],
+        liveUrl: 'https://kaushalsome7.github.io/Variable-File-Compressor/',
+        repoUrl: 'https://github.com/kaushalsome7/Variable-File-Compressor',
+      },
+      {
+        title: 'File Format Converter',
+        year: 2026,
+        category: 'tool',
+        badge: 'Client-Side Web Tool',
+        icon: 'repeat-2',
+        description: 'Clean 3-step browser converter supporting 13 routes across PNG, JPG/JPEG, WebP, PDF, and TXT/MD — with multi-image PDF merging, page sizing, quality control, and ZIP export.',
+        highlights: ['13 Conversion Routes', 'Explicit JPG / JPEG Support', 'Merge Images → PDF', 'PDF → PNG / JPG / WebP'],
+        stack: ['HTML5', 'Tailwind CSS', 'Canvas API', 'pdf.js', 'jsPDF', 'JSZip'],
+        liveUrl: 'https://kaushalsome7.github.io/File-Format-Converter/',
+        repoUrl: 'https://github.com/kaushalsome7/File-Format-Converter',
+      },
+    ];
+
+    let activeFilter = 'all';
+    const gridEl = document.getElementById('projects-grid');
+    const noResultsEl = document.getElementById('no-results');
+    const searchInput = document.getElementById('project-search');
+
+    function renderProjects() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = PROJECTS.filter((p) => {
+        const matchesCat = activeFilter === 'all' || p.category === activeFilter;
+        const hay = `${p.title} ${p.description} ${p.stack.join(' ')} ${p.year}`.toLowerCase();
+        const matchesQ = !q || hay.includes(q);
+        return matchesCat && matchesQ;
+      });
+
+      noResultsEl.classList.toggle('hidden', filtered.length > 0);
+      gridEl.innerHTML = '';
+
+      for (const p of filtered) {
+        const card = document.createElement('article');
+        card.className = 'warm-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5';
+
+        const stackHtml = p.stack
+          .map((t) => `<span class="px-2.5 py-1 rounded-lg bg-sand dark:bg-stone-800 text-stone-700 dark:text-stone-200">${t}</span>`)
+          .join('');
+
+        const highlightsHtml = p.highlights
+          .map((h) => `<li class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0"></span><span>${h}</span></li>`)
+          .join('');
+
+        card.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-mono text-[10px] sm:text-[11px] px-2.5 py-1 rounded-full ${p.category === 'fullstack' ? 'bg-orange-600 text-white font-medium' : 'bg-orange-500/15 text-orange-700 dark:text-orange-300 border border-orange-500/25'}">${p.badge}</span>
+                <span class="font-mono text-[10px] sm:text-[11px] px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30">${p.year}</span>
+              </div>
+              <i data-lucide="${p.icon}" class="w-5 h-5 text-orange-600 dark:text-orange-400 shrink-0"></i>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-xl font-bold text-stone-900 dark:text-white leading-snug">${p.title}</h3>
+              <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">${p.description}</p>
+            </div>
+
+            <ul class="space-y-1 text-xs text-stone-600 dark:text-stone-300 font-mono">
+              ${highlightsHtml}
+            </ul>
+
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] pt-1">
+              ${stackHtml}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-4 border-t border-orange-900/10 dark:border-orange-400/15">
+            ${p.liveUrl ? `
+              <a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-mono text-xs font-medium shadow-sm transition-all">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <span>Live Demo</span>
+              </a>
+            ` : ''}
+            <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl ${p.liveUrl ? 'border border-orange-900/15 dark:border-orange-400/25 bg-sand/60 dark:bg-stone-900 text-stone-800 dark:text-stone-200 hover:border-orange-500' : 'bg-orange-600 hover:bg-orange-500 text-white shadow-sm'} font-mono text-xs font-medium transition-all">
+              <i data-lucide="github" class="w-3.5 h-3.5"></i>
+              <span>${p.liveUrl ? 'Source Code' : 'View on GitHub'}</span>
+            </a>
+          </div>
+        `;
+        gridEl.appendChild(card);
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          const active = b.dataset.filter === activeFilter;
+          b.className = active
+            ? 'filter-btn px-3.5 py-2 rounded-xl border border-orange-600 bg-orange-600 text-white transition-all'
+            : 'filter-btn px-3.5 py-2 rounded-xl border border-orange-900/15 dark:border-orange-400/20 bg-sand/60 dark:bg-stone-900/60 text-stone-700 dark:text-stone-300 hover:border-orange-500 transition-all';
+        });
+        renderProjects();
+      });
+    });
+    searchInput.addEventListener('input', renderProjects);
+    renderProjects();
+
+    // Ambient warm network nodes canvas
+    const canvas = document.getElementById('network-canvas');
+    const ctx = canvas.getContext('2d');
+    let nodes = [];
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = window.innerWidth < 640 ? 20 : 38;
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: (Math.random() - 0.5) * 0.28,
+        r: Math.random() * 1.5 + 0.8,
+      }));
+    }
+    function drawNetwork() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const isDark = htmlEl.classList.contains('dark');
+      const nodeColor = isDark ? 'rgba(251, 146, 60, 0.35)' : 'rgba(234, 88, 12, 0.25)';
+      const lineRGB = isDark ? '249, 115, 22' : '180, 83, 9';
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
+        if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = nodeColor;
+        ctx.fill();
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(${lineRGB}, ${(1 - dist / 130) * 0.13})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        requestAnimationFrame(drawNetwork);
+      }
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    drawNetwork();
+  </script>
+</body>
+</html>
