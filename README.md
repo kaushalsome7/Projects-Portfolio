@@ -8,10 +8,10 @@ Designed to complement my [Personal About Page](https://kaushalsome7.github.io/P
 
 ## Features
 
-- **Project Showcase:** Displays project descriptions, creation year, category, key features, technology tags, and available demo/source links.
-- **JSON Code Index:** A developer-themed `projects.json` block summarizing the projects and their metadata.
+- **Project Showcase:** Displays project descriptions, creation year (**2026**), category, key features, technology tags, and available demo/source links.
+- **`projects.json` Code Index:** A developer-themed JSON block summarizing the projects and their metadata.
 - **Category Filters & Live Search:** Filter projects by **All**, **Full-Stack**, or **Client-Side Tools**, or search by project name and technology.
-- **Navigation & Theme:** Centered desktop navigation, mobile hamburger menu, and a creamy light / espresso dark mode toggle.
+- **Navigation & Theme:** Centered desktop navigation pill (`projects.json`, `about.py ↗`), mobile hamburger menu, and a creamy light / espresso dark mode toggle.
 - **Responsive & Accessible:** Mobile-friendly layout, keyboard Skip to content link, visible focus outlines, `aria-expanded` state for the mobile menu, and `prefers-reduced-motion` support.
 - **Dynamic Footer:** Copyright year updates automatically.
 
@@ -40,7 +40,7 @@ No build step or package installation is required.
 
 ## Deployment
 
-This portfolio is hosted on **GitHub Pages**.
+This page is hosted on **GitHub Pages**.
 
 To deploy your own copy:
 
@@ -54,6 +54,8 @@ Your site will be published at your GitHub Pages URL.
 ## Other Projects
 
 - **Personal About Page:** [View Personal About Page](https://kaushalsome7.github.io/Personal-About-Page/)
+- **Variable File Compressor:** [View Variable File Compressor](https://kaushalsome7.github.io/Variable-File-Compressor/)
+- **File Format Converter:** [View File Format Converter](https://kaushalsome7.github.io/File-Format-Converter/)
 
 ## Connect
 
